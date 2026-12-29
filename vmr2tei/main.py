@@ -141,6 +141,7 @@ def convert(
     # Make sure the output is an XML file:
     if output.suffix.lower() != ".xml":
         print("Error with output file: The output file is not an XML file. Make sure the output file type is .xml.")
+        raise typer.Exit(code=1)
     # First, populate a list of verses for every chapter of the specified book:
     verse_metadata = get_verse_metadata(book)
     # Then initialize a collation and populate its witness list with the witness XML data:
