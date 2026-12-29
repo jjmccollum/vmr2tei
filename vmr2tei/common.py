@@ -313,7 +313,8 @@ lection_suffix_pattern = re.compile(r"(\-\d+)$")
 witness_with_parentheses_pattern = re.compile(r"(\S+)\(([^\(\)]*)\)")
 version_start_pattern = re.compile(r"^(L|S|CPA|K|Ä|A|G|Go|Sl)(:|>|$)") # indicates the start of an evidence block for a particular version; if no colon, then the version is a singleton witness
 latin_version_pattern = re.compile(r"^(VL|X|Y|K|C|A|VG|A|S|I|V|D|J|G|T|\d+)")
-syriac_version_pattern = re.compile(r"^(Vˢ|Vᶜ|Vⱽ|Vᶠ|A|P|Ph|HT|HM|HA|H)(Mss|mss|Ms|ms)*")
+# In HMs and HMss, the M starts the manuscript suffix on H.
+syriac_version_pattern = re.compile(r"^(Vˢ|Vᶜ|Vⱽ|Vᶠ|A|Ph|P|HT|HM(?!s)|HA|H)(Mss|mss|Ms|ms)*")
 cpa_version_pattern = re.compile(r"^(C|L)(Mss|mss|Ms|ms)*")
 coptic_version_pattern = re.compile(r"^(S|B|M|F)(Mss|mss|Ms|ms)*")
 slavonic_version_pattern = re.compile(r"^(Ch|E|M|O|Si|St|V)")
